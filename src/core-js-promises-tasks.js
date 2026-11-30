@@ -41,7 +41,7 @@ function getPromise(number) {
 function getPromiseResult(source) {
   return source.then(
     () => 'success',
-    () => 'fail',
+    () => 'fail'
   );
 }
 
@@ -116,9 +116,9 @@ function getAllResult(promises) {
     promises.map((promise) =>
       promise.then(
         (value) => value,
-        () => null,
-      ),
-    ),
+        () => null
+      )
+    )
   );
 }
 
@@ -141,13 +141,12 @@ function getAllResult(promises) {
  * [promise1, promise4, promise3, promise2] => Promise.resolved('10403020')
  */
 function queuePromises(promises) {
-  // Chain promises sequentially without using static Promise methods
   return promises.reduce(
     (chain, nextPromise) =>
-      chain.then((acc) =>
-        nextPromise.then((value) => `${acc}${value}`),
-      ),
-    new Promise((resolve) => resolve('')),
+      chain.then((acc) => nextPromise.then((value) => `${acc}${value}`)),
+    new Promise((resolve) => {
+      resolve('');
+    })
   );
 }
 
